@@ -2,9 +2,7 @@
 
 ## 一、JavaScript 是干什么的
 
-HTML 是骨架，CSS 是皮肤，JavaScript 是**让页面能响应用户动作**的那部分：点按钮换主题、滚动显示返回顶部、表单校验、请求数据，都是 JS。
-
-三者的关系我用一句话记：**HTML 说“有什么”，CSS 说“长什么样”，JS 说“发生什么的时候做什么”。**
+如果说HTML 是骨架，CSS 是皮肤，那么JavaScript 是**让页面能响应用户动作**的那部分，就是和用户交互的那一部分
 
 ## 二、怎么把 JS 放进页面
 
@@ -22,8 +20,6 @@ HTML 是骨架，CSS 是皮肤，JavaScript 是**让页面能响应用户动作*
 let count = 0;        // 会变的用 let
 const name = "吴明辉";  // 不会变（不会被重新赋值）的用 const
 ```
-
-现在基本不用 `var` 了，用 `let` 和 `const` 更安全。
 
 ### 2. 数据类型
 
@@ -65,8 +61,7 @@ function add(a, b) {
 
 console.log(add(1, 2)); // 3
 ```
-
-注释写清楚“这个函数干什么、要什么参数、返回什么”，过两周自己回来看还能看懂。
+。
 
 ## 四、操作页面（DOM）：JS 最有用的部分
 
@@ -81,7 +76,7 @@ const cards = document.querySelectorAll(".card");     // 按类，拿到一组
 
 ```js
 btn.textContent = "☀️";                       // 改文字
-document.documentElement.setAttribute("data-theme", "dark"); // 加属性（我的深色模式就是靠它）
+document.documentElement.setAttribute("data-theme", "dark"); // 加属性
 topBtn.classList.add("show");                 // 加一个 class，CSS 里 .show 控制显示
 ```
 
@@ -145,7 +140,7 @@ topBtn.addEventListener("click", () => {
 yearEl.textContent = new Date().getFullYear();
 ```
 
-`new Date()` 是当前时间，`getFullYear()` 取年份。这样明年不用手动改。
+`new Date()` 是当前时间，`getFullYear()` 取年份。
 
 ## 六、踩过的坑
 
