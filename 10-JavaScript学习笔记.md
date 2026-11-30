@@ -116,8 +116,7 @@ localStorage.setItem("theme", "dark");
 const saved = localStorage.getItem("theme") || "light";
 ```
 
-流程：读上次选择 → 应用 → 点击时切换 → 存回去。CSS 那边只负责“有 `data-theme="dark"` 时换一套颜色变量”。
-
+流程：读上次选择 → 应用 → 点击时切换 → 存回去。
 ### 2. 返回顶部
 
 ```js
