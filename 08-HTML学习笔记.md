@@ -107,14 +107,16 @@ HTML    是一套**标签约定**，告诉浏览器：这一段是标题、那�
 ## 五、我写这个页面的结构
 
 ```
-header  顶部导航（固定在顶部）
+header              顶部导航（时间线 / 笔记 / 联系 + 主题按钮）
 main
-  section.hero        首屏：名字 + 一句话 + 两个按钮
-  section#learning    三张卡片：HTML / CSS / JS
-  section#projects    项目链接
-  section#contact     联系方式
-footer  版权 + 更新时间
+  section.hero      首屏：名字 + 一句话 + 两个按钮
+  section#timeline  学习时间线（用 ol > li 写，因为阶段有先后顺序）
+  section#projects  三个入口卡片
+  section#contact   联系方式
+footer              版权 + 更新时间
 ```
+
+时间线那块我特意用了**有序列表** `ol > li`，而不是一堆 `div`：四个阶段本来就有先后，用 `ol` 语义更准，读屏软件也能知道这是"第一步、第二步"。
 
 ## 六、学习资料
 

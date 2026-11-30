@@ -3,84 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>吴明辉 | 个人主页</title>
-  <meta name="description" content="吴明辉的个人主页，记录我在学的东西和做过的项目。">
+  <title>吴明辉 | 学习时间线</title>
+  <meta name="description" content="吴明辉在 Geek 组考核期的学习记录：GitHub、Git、HTML/CSS/JavaScript。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 顶部导航：固定在页面顶部，点击可以跳到对应区块 -->
+  <!-- 顶部导航 -->
   <header class="site-header">
     <a class="logo" href="#top">吴明辉</a>
     <nav class="nav">
-      <a href="#learning">在学什么</a>
-      <a href="#projects">项目</a>
+      <a href="#timeline">学习时间线</a>
+      <a href="#projects">笔记</a>
       <a href="#contact">联系</a>
     </nav>
-    <!-- 主题切换按钮：点击后由 script.js 切换深色 / 浅色 -->
     <button id="themeBtn" class="theme-btn" type="button" aria-label="切换主题">🌙</button>
   </header>
 
   <main id="top">
 
-    <!-- 首屏区域 -->
+    <!-- 首屏 -->
     <section class="hero">
-      <p class="hero-hi">你好，我是</p>
+      <p class="hero-hi">Geek 组考核期 · 学习记录</p>
       <h1 class="hero-name">吴明辉</h1>
       <p class="hero-desc">
-        计算机专业大一，喜欢折腾电脑：修驱动、调电源、查蓝屏。
-        目前在 Geek 组考核期，从零开始学前端。
+        以此网站记录我学到了什么。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#learning">看看我在学什么</a>
-        <a class="btn btn-ghost" href="https://github.com/wuminghui38" target="_blank" rel="noopener">我的 GitHub</a>
+        <a class="btn btn-primary" href="#timeline">看时间线</a>
+        <a class="btn btn-ghost" href="https://github.com/wuminghui38/Tasks" target="_blank" rel="noopener">我的仓库</a>
       </div>
     </section>
 
-    <!-- 在学什么：三张卡片，鼠标移上去会浮起来 -->
-    <section id="learning" class="section">
-      <h2 class="section-title">在学什么</h2>
-      <div class="grid">
-        <article class="card skill-card">
-          <span class="skill-icon">🧱</span>
-          <h3>HTML</h3>
-          <p>用标签搭骨架：标题、段落、列表、表格、图片和链接。</p>
-          <div class="bar"><span style="width: 60%"></span></div>
-          <p class="skill-note">会写结构了，还在熟悉语义化标签</p>
-        </article>
+    <!-- 时间线 -->
+    <section id="timeline" class="section">
+      <h2 class="section-title">学习时间线</h2>
 
-        <article class="card skill-card">
-          <span class="skill-icon">🎨</span>
-          <h3>CSS</h3>
-          <p>给页面排版配色：选择器、盒模型、Flex 布局、过渡动画。</p>
-          <div class="bar"><span style="width: 45%"></span></div>
-          <p class="skill-note">现在能做出能看的页面了</p>
-        </article>
+      <ol class="timeline">
 
-        <article class="card skill-card">
-          <span class="skill-icon">⚡</span>
-          <h3>JavaScript</h3>
-          <p>让页面动起来：变量、函数、DOM 操作、事件监听。</p>
-          <div class="bar"><span style="width: 30%"></span></div>
-          <p class="skill-note">刚学会用 JS 改页面内容</p>
-        </article>
-      </div>
+        <!-- 阶段一 -->
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card card">
+            <p class="timeline-date">阶段一 · 11 月中旬</p>
+            <h3>GitHub 与 Markdown</h3>
+            <p>
+              这是我第一次接触 Markdown，我从来没见过那么好用的工具，GitHub 网站也为我打开了新世界的大门。
+            </p>
+          </div>
+        </li>
+
+        <!-- 阶段二 -->
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card card">
+            <p class="timeline-date">阶段二 · 11 月下旬</p>
+            <h3>Git 与协作</h3>
+            <p>
+              我会逐渐熟练使用 Git 的。
+            </p>
+          </div>
+        </li>
+
+        <!-- 阶段三 -->
+        <li class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card card">
+            <p class="timeline-date">阶段三 · 11 月底 · 正在进行</p>
+            <h3>HTML / CSS / JavaScript</h3>
+            <p>
+              用 HTML 搭结构、CSS 做样式、JS 加交互，做出了你现在看的这个页面，
+              然后通过 GitHub Pages 发布到网上。
+            </p>
+          </div>
+        </li>
+
+        <!-- 未完待续 -->
+        <li class="timeline-item timeline-item-end">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card card">
+            <p class="timeline-date">下一阶段</p>
+            <h3>未完待续</h3>
+            <p>这个页面会继续更新。</p>
+          </div>
+        </li>
+
+      </ol>
     </section>
 
-    <!-- 项目 -->
+    <!-- 笔记入口 -->
     <section id="projects" class="section">
-      <h2 class="section-title">项目</h2>
+      <h2 class="section-title">笔记入口</h2>
       <div class="grid">
         <article class="card">
-          <h3>Tasks 仓库</h3>
-          <p>Geek 组考核期的全部笔记：GitHub、Markdown、Git 的学习记录和问题排查。</p>
+          <h3>阶段一</h3>
+          <p>GitHub 学习笔记、Markdown 笔记与练习、问题解决记录、思考题。</p>
           <a class="link" href="https://github.com/wuminghui38/Tasks" target="_blank" rel="noopener">查看仓库 →</a>
         </article>
-
         <article class="card">
-          <h3>这个页面</h3>
-          <p>用 HTML + CSS + JavaScript 手写的个人主页，部署在 GitHub Pages 上。</p>
-          <a class="link" href="https://github.com/wuminghui38/Tasks/tree/main/docs" target="_blank" rel="noopener">查看源码 →</a>
+          <h3>阶段二</h3>
+          <p>Git 学习笔记、hello.md 提交练习、PR 记录。</p>
+          <a class="link" href="https://github.com/ntgeek-team/2026-Geek-Autumn/pull/6" target="_blank" rel="noopener">查看 PR →</a>
+        </article>
+        <article class="card">
+          <h3>阶段三</h3>
+          <p>HTML / CSS / JavaScript 三份学习笔记，以及这个页面的编后感。</p>
+          <a class="link" href="https://github.com/wuminghui38/Tasks" target="_blank" rel="noopener">查看笔记 →</a>
         </article>
       </div>
     </section>
@@ -89,7 +117,6 @@
     <section id="contact" class="section">
       <h2 class="section-title">联系我</h2>
       <div class="card contact-card">
-        <p>想聊技术、聊折腾电脑，欢迎来找我：</p>
         <ul class="contact-list">
           <li>GitHub：<a class="link" href="https://github.com/wuminghui38" target="_blank" rel="noopener">@wuminghui38</a></li>
           <li>邮箱：2675899778@qq.com</li>
@@ -101,10 +128,9 @@
 
   <footer class="site-footer">
     <p>© <span id="year"></span> 吴明辉 · 用 HTML / CSS / JavaScript 手写</p>
-    <p class="footer-small">最后更新：2026-11-29</p>
+    <p class="footer-small">最后更新：2026-11-30</p>
   </footer>
 
-  <!-- 返回顶部按钮，滚动到一定位置才显示 -->
   <button id="topBtn" class="top-btn" type="button" aria-label="返回顶部">↑</button>
 
   <script src="script.js"></script>

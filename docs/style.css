@@ -295,3 +295,77 @@ a {
     padding: 8px 20px 40px;
   }
 }
+
+/* ==========================================================
+   时间线：阶段一 → 阶段二 → 阶段三
+   左侧一条竖线 + 每个阶段的圆点，卡片在右边
+   ========================================================== */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 2px solid var(--line);   /* 竖线本身 */
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+/* 圆点：定位到竖线上 */
+.timeline-dot {
+  position: absolute;
+  left: -37px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.timeline-date {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin: 0 0 6px;
+  letter-spacing: 0.5px;
+}
+
+.timeline-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.timeline-takeaway {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+/* 最后一项（未完待续）用虚线点，表示还没结束 */
+.timeline-item-end .timeline-dot {
+  background: var(--bg);
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+/* 行内代码：比如 Tasks、git-idea 这种词 */
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  font-size: 0.9em;
+}
+
+/* 手机屏幕：时间线左边距缩小 */
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 18px;
+  }
+  .timeline-dot {
+    left: -27px;
+  }
+}
