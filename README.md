@@ -26,9 +26,16 @@
 - [11 页面编后感](11-页面编后感.md)
 - 作品源码：[docs/](docs/)（index.html / style.css / script.js）
 
+## 阶段四：复刻 Geek 组旧版招新网站
+
+**复刻作品地址**：<https://wuminghui38.github.io/Tasks/recruit/>
+
+- [12 复刻页面编后感](12-复刻页面编后感.md)
+- 作品源码：[docs/recruit/](docs/recruit/)（index.html / style.css / script.js / images）
+
 ## 仓库约定
 
 - 文件用数字前缀编号，对应学习的先后顺序
 - 问题记录固定字段：「现象 → 过程 → 方案 → 结果」
 - 正文一律顶格，避免行首缩进被当成代码块
-- 最近更新：2026-11-29
+- 最近更新：2026-12-14
