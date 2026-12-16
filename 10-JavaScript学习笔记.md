@@ -2,7 +2,7 @@
 
 ## 一、JavaScript 是干什么的
 
-如果说 HTML 是骨架，CSS 是皮肤，那么 JavaScript 是**让页面能响应用户动作**的那部分，就是和用户交互的那一部分。
+如果说 HTML 是骨架，CSS 是皮肤，那么 JavaScript 是**让页面能响应用户动作**的那部分。
 
 ## 二、怎么把 JS 放进页面
 
@@ -12,73 +12,34 @@
 
 放在 `</body>` 前面，这样页面内容先加载、再执行脚本，不会出现“找不到元素”的报错。
 
-## 三、基本语法
+## 三、我现在会的几个用法
 
-### 1. 变量
-
-```js
-let count = 0;        // 会变的用 let
-const name = "吴明辉";  // 不会变（不会被重新赋值）的用 const
-```
-
-### 2. 数据类型
-
-| 类型 | 例子 |
-| --- | --- |
-| 数字 number | `42`、`3.14` |
-| 字符串 string | `"你好"`、`'abc'` |
-| 布尔 boolean | `true` / `false` |
-| 数组 array | `[1, 2, 3]` |
-| 对象 object | `{ name: "吴明辉", age: 18 }` |
-| 空 null / 未定义 undefined | `null`、`undefined` |
-
-### 3. 条件与循环
+### 1. 用 const 声明变量
 
 ```js
-if (score >= 60) {
-  console.log("及格了");
-} else {
-  console.log("再努力一下");
-}
-
-for (let i = 0; i < 3; i++) {
-  console.log(i);   // 0 1 2
-}
+const year = 2026;
+const EMAIL = "newthread_geek@outlook.com";
 ```
 
-### 4. 函数
+`const` 就是给一个值取个名字存起来，后面用这个名字代替原来的值。
+
+### 2. 用 id 找元素
 
 ```js
-function add(a, b) {
-  return a + b;
-}
-
-console.log(add(1, 2)); // 3
+const yearEl = document.getElementById("year");
 ```
 
-### 5. 输出到控制台
+在页面里找 `id="year"` 的元素（对应 HTML 里的 `<span id="year"></span>`）。
+
+### 3. 改元素里的文字
 
 ```js
-console.log("你好");   // 显示在浏览器的 Console（F12）里，不会显示在页面上
+yearEl.textContent = year;
 ```
 
-`console.log` 是调试用的，`textContent` 才是改页面内容的。
+把 `yearEl` 这个元素里的文字，改成变量 `year` 的值。
 
-## 四、操作页面（DOM）：JS 最有用的部分
-
-### 1. 找到元素
-
-```js
-const yearEl = document.getElementById("year");   // 按 id 找
-```
-
-### 2. 改内容
-
-```js
-yearEl.textContent = "2026";   // 把元素里的文字改掉
-```
-
-### 3. 监听事件
+### 4. 监听点击事件
 
 ```js
 button.addEventListener("click", () => {
@@ -86,9 +47,17 @@ button.addEventListener("click", () => {
 });
 ```
 
-`addEventListener(事件名, 函数)` 的意思是“当某某发生时，执行这段代码”。我页面里用到的就是 `click`（复制邮箱按钮）。
+`addEventListener(事件名, 函数)` 的意思是“当某某发生时，执行这段代码”。
 
-## 五、我在页面里写的 JS
+### 5. 输出到控制台
+
+```js
+console.log("你好");
+```
+
+显示在浏览器的 Console（F12）里，**不会显示在页面上**。调试用。
+
+## 四、我在页面里写的 JS
 
 ### 1. 阶段三：把年份写进页脚
 
@@ -123,6 +92,16 @@ copyBtn.addEventListener("click", async () => {
 - `async` / `await`：等复制完成再继续
 - `setTimeout(函数, 1500)`：1500 毫秒后执行函数
 
+## 五、我还没学会的
+
+这些我知道名字，但还讲不清，后面继续补：
+
+- 数据类型（数字、字符串、布尔、数组、对象）
+- 条件判断 `if / else`
+- 循环 `for`
+- 自己写函数
+- 其他事件（`scroll` 等）
+
 ## 六、踩过的坑
 
 | 现象 | 原因 |
@@ -136,4 +115,4 @@ copyBtn.addEventListener("click", async () => {
 
 - [现代 JavaScript 教程（中文）](https://zh.javascript.info/)
 - [MDN：JavaScript 指南](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)
-- 黑马程序员《JavaScript 入门到精通》前 40 集 + DOM 部分
+- 黑马程序员《JavaScript 入门到精通》JavaScript 简介、获取元素、修改内容、事件监听几集
