@@ -15,7 +15,7 @@
 
 /* ---------- 2. 基础 ---------- */
 * {
-  box-sizing: border-box;
+  box-sizing: border-box;   /* 宽度把 padding 和 border 也算进去 */
 }
 
 body {
@@ -110,7 +110,7 @@ a {
 /* ---------- 5. 内容区块 ---------- */
 .section {
   max-width: 860px;
-  margin: 0 auto;
+  margin: 0 auto;          /* 左右 auto = 居中 */
   padding: 8px 24px 56px;
 }
 
@@ -157,7 +157,7 @@ a {
 }
 
 .timeline-dot {
-  position: absolute;
+  position: absolute;      /* 绝对定位：把这个圆点放到竖线上 */
   left: -37px;
   top: 24px;
   width: 12px;
