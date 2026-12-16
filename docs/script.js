@@ -2,11 +2,8 @@
 // script.js —— 页面唯一的 JavaScript：把年份写进页脚
 // ==========================================================
 
-// 年份（一个变量）
-const year = 2026;
+const year = 2026; // 声明一个变量，值固定是 2026
 
-// 找到页脚里放年份的那个 span
-const yearEl = document.getElementById("year");
+const yearEl = document.getElementById("year"); // 找到页脚里 id 是 year 的那个 span
 
-// 把年份写进页面
-yearEl.textContent = year;
+yearEl.textContent = year; // 把这个变量的值写进页脚
