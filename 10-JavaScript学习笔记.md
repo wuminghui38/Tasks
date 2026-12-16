@@ -133,13 +133,17 @@ topBtn.addEventListener("click", () => {
 });
 ```
 
-### 3. 页脚年份自动更新
+### 3. 把年份写进页脚
 
 ```js
-yearEl.textContent = new Date().getFullYear();
+const year = 2026;
+const yearEl = document.getElementById("year");
+yearEl.textContent = year;
 ```
 
-`new Date()` 是当前时间，`getFullYear()` 取年份。
+我声明了一个变量，只不过变量的值固定是 2026；找到页脚里放年份的 `<span>` 后，再用 `textContent` 把变量的值写进去。
+
+> 想让年份自动更新，可以把 `2026` 换成 `new Date().getFullYear()`（`new Date()` 是当前时间，`getFullYear()` 取年份）。
 
 ## 六、踩过的坑
 

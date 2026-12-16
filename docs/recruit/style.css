@@ -1,36 +1,33 @@
 /* ==========================================================
-   新思路 Geek 组 · 招新页样式
-   结构：基础 → 导航 → 首屏 → 卡片 → About → Contact → 问答 → 页脚 → 响应式
+   新思路 Geek 组 · 招新页样式（简化版）
+   1.基础 2.导航 3.首屏 4.区块 5.卡片 6.About 7.Contact 8.问答 9.页脚 10.手机
    ========================================================== */
 
 /* ---------- 1. 基础 ---------- */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
 :root {
-  --bg: #fdfaf4;          /* 米白背景 */
-  --paper: #ffffff;       /* 卡片白 */
-  --ink: #333;            /* 正文 */
-  --ink-soft: #6b6b6b;    /* 次要文字 */
-  --brand: #4b4f9f;       /* 蓝紫：标题 */
-  --accent: #f6a623;      /* 橙：点缀 */
-  --line: #e8e2d8;        /* 分隔线 */
-  --shadow: 0 6px 18px rgba(75, 79, 159, 0.08);
+  --bg: floralwhite;       /* 米白背景 */
+  --ink: black;         /* 正文 */
+  --soft: dimgray;     /* 次要文字 */
+  --brand: darkslateblue;    /* 蓝紫 */
+  --accent: orange;   /* 橙色 */
+  --line: gainsboro;     /* 线 */
 }
 
 body {
   margin: 0;
-  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-family: "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.8;
+  padding-top: 56px;   /* 给固定在顶部的导航留出位置 */
 }
 
 img {
-  max-width: 100%;        /* 图片永远不超出父容器 */
+  max-width: 100%;
   display: block;
 }
 
@@ -39,99 +36,71 @@ a {
   text-decoration: none;
 }
 
-/* ---------- 2. 导航栏 ---------- */
+/* ---------- 2. 导航：固定在顶部 ---------- */
 .nav {
-  position: fixed;               /* 固定在屏幕顶部 */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
   display: flex;
   justify-content: center;
-  gap: 42px;
+  gap: 40px;
   padding: 14px 20px;
-  background: rgba(253, 250, 244, 0.94);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(6px);
 }
 
 .nav a {
   font-size: 15px;
-  color: var(--ink-soft);
-  transition: color 0.2s;
-}
-
-.nav a:hover {
-  color: var(--accent);          /* 鼠标移上去变橙 */
-}
-
-/* 导航固定在顶部，会把首屏顶下去，给 body 补上内边距 */
-body {
-  padding-top: 56px;
+  color: var(--soft);
 }
 
 /* ---------- 3. 首屏 ---------- */
-.hero {
-  position: relative;
-  background: #fdf8ec;
-}
-
 .hero-bg {
-  width: 100%;                   /* 铺满宽度 */
-  height: auto;
+  width: 100%;
 }
 
 .hero-slogan {
   margin: 0;
-  padding: 18px 20px 34px;
+  padding: 18px 20px 30px;
   text-align: center;
   font-size: 15px;
-  letter-spacing: 2px;
-  color: var(--ink-soft);
-  text-transform: uppercase;
+  color: var(--soft);
 }
 
 /* ---------- 4. 区块通用 ---------- */
 .section {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 70px 24px;
+  padding: 60px 24px;
 }
 
 .section-title {
   text-align: center;
   font-size: 30px;
   color: var(--brand);
-  margin: 0 0 46px;
-  letter-spacing: 1px;
+  margin: 0 0 40px;
 }
 
-/* ---------- 5. 介绍卡片（图文左右交替） ---------- */
+/* ---------- 5. 卡片：图文左右交替 ---------- */
 .card {
-  display: flex;                 /* 文字和图片横向排 */
+  display: flex;                 /* 图片和文字横着排 */
   align-items: center;
   gap: 40px;
-  background: var(--paper);
+  background: white;
   border: 2px solid var(--line);
   border-radius: 18px;
   padding: 32px 36px;
   margin-bottom: 32px;
-  box-shadow: var(--shadow);
-  transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(75, 79, 159, 0.14);
-}
-
-/* 偶数卡片：图片放到左边（这就是“左右交替”） */
 .card:nth-of-type(even) {
-  flex-direction: row-reverse;
+  flex-direction: row-reverse;   /* 偶数张把顺序反过来 */
 }
 
 .card-text {
-  flex: 1;                       /* 文字占满剩余空间 */
+  flex: 1;
 }
 
 .card-text h3 {
@@ -141,37 +110,35 @@ body {
 }
 
 .card-slogan {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 16px;
   color: var(--accent);
-  font-style: italic;
 }
 
 .card-text p {
   margin: 0 0 10px;
   font-size: 15px;
-  color: var(--ink-soft);
+  color: var(--soft);
 }
 
 .card-img {
-  width: 260px;                  /* 图片固定宽度 */
-  flex-shrink: 0;                /* 不许被压缩 */
+  width: 260px;
+  flex-shrink: 0;
 }
 
 /* ---------- 6. About US ---------- */
 .about-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* 三列等宽 */
+  grid-template-columns: repeat(3, 1fr);   /* 三列 */
   gap: 24px;
 }
 
 .about-item {
-  background: var(--paper);
+  background: white;
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 28px 22px;
   text-align: center;
-  box-shadow: var(--shadow);
 }
 
 .about-item img {
@@ -179,31 +146,24 @@ body {
   margin: 0 auto 16px;
 }
 
-.about-item h3 {
-  margin: 0 0 10px;
-  color: var(--brand);
-  font-size: 19px;
-}
-
 .about-item p {
   margin: 0;
   font-size: 14px;
-  color: var(--ink-soft);
+  color: var(--soft);
 }
 
 /* ---------- 7. Contact Us ---------- */
 .contact-box {
-  background: var(--paper);
-  border: 2px solid #cfe3d8;
+  background: white;
+  border: 2px solid lightgray;
   border-radius: 18px;
   padding: 34px 38px;
-  box-shadow: var(--shadow);
 }
 
 .contact-list {
   margin: 0 0 18px;
   padding-left: 22px;
-  color: var(--ink-soft);
+  color: var(--soft);
 }
 
 .contact-list li {
@@ -212,8 +172,8 @@ body {
 
 .contact-note {
   font-size: 14px;
-  color: var(--ink-soft);
-  background: #fbf7ee;
+  color: var(--soft);
+  background: oldlace;
   border-left: 4px solid var(--accent);
   padding: 12px 16px;
   border-radius: 8px;
@@ -237,21 +197,15 @@ body {
   border-radius: 999px;
   border: none;
   background: var(--accent);
-  color: #fff;
+  color: white;
   font-size: 15px;
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.15s, background 0.2s;
 }
 
-.btn:hover {
-  background: #e0930f;
-  transform: translateY(-2px);
-}
-
-/* ---------- 8. More Questions ---------- */
+/* ---------- 8. More Questions（点开靠 HTML 的 details，不用 JS） ---------- */
 #qa {
-  background: #cfe3f7;           /* 蓝色区域，对应原版 */
+  background: lightblue;
   border-radius: 24px;
   max-width: 1000px;
   margin: 0 auto 60px;
@@ -264,7 +218,7 @@ body {
 }
 
 .qa-item {
-  background: #eaf3fd;
+  background: aliceblue;
   border-radius: 10px;
   padding: 14px 20px;
 }
@@ -272,34 +226,13 @@ body {
 .qa-item summary {
   cursor: pointer;
   font-size: 16px;
-  color: #2c3e50;
-  list-style: none;              /* 去掉默认三角 */
-  position: relative;
-  padding-right: 24px;
-}
-
-.qa-item summary::-webkit-details-marker {
-  display: none;
-}
-
-/* 自己画一个 + 号 */
-.qa-item summary::after {
-  content: "+";
-  position: absolute;
-  right: 0;
-  top: 0;
-  color: var(--brand);
-  font-weight: 700;
-}
-
-.qa-item[open] summary::after {
-  content: "–";
+  color: darkslategray;
 }
 
 .qa-item p {
   margin: 10px 0 0;
   font-size: 14px;
-  color: #44576b;
+  color: slategray;
 }
 
 /* ---------- 9. 页脚 ---------- */
@@ -307,55 +240,11 @@ body {
   text-align: center;
   padding: 40px 20px 56px;
   border-top: 1px solid var(--line);
-  color: var(--ink-soft);
+  color: var(--soft);
   font-size: 14px;
 }
 
 .footer-qrcode {
   width: 120px;
   margin: 0 auto 16px;
-  border-radius: 8px;
-}
-
-/* ---------- 10. 手机端适配 ---------- */
-@media (max-width: 760px) {
-  .nav {
-    gap: 18px;
-    font-size: 13px;
-    overflow-x: auto;
-  }
-
-  .nav a {
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .section {
-    padding: 44px 18px;
-  }
-
-  .section-title {
-    font-size: 24px;
-    margin-bottom: 30px;
-  }
-
-  /* 卡片改成上下排列，图片回到上方 */
-  .card,
-  .card:nth-of-type(even) {
-    flex-direction: column;
-    text-align: center;
-    padding: 24px 20px;
-  }
-
-  .card-img {
-    width: 180px;
-  }
-
-  .about-list {
-    grid-template-columns: 1fr;   /* 三列变一列 */
-  }
-
-  .contact-box {
-    padding: 24px 20px;
-  }
 }
