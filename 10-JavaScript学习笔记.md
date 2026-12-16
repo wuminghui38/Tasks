@@ -2,7 +2,7 @@
 
 ## 一、JavaScript 是干什么的
 
-如果说HTML 是骨架，CSS 是皮肤，那么JavaScript 是**让页面能响应用户动作**的那部分，就是和用户交互的那一部分
+如果说 HTML 是骨架，CSS 是皮肤，那么 JavaScript 是**让页面能响应用户动作**的那部分，就是和用户交互的那一部分。
 
 ## 二、怎么把 JS 放进页面
 
@@ -49,91 +49,48 @@ for (let i = 0; i < 3; i++) {
 ### 4. 函数
 
 ```js
-/**
- * 计算两个数的和
- * @param {number} a 第一个数
- * @param {number} b 第二个数
- * @returns {number} 相加的结果
- */
 function add(a, b) {
   return a + b;
 }
 
 console.log(add(1, 2)); // 3
 ```
-。
+
+### 5. 输出到控制台
+
+```js
+console.log("你好");   // 显示在浏览器的 Console（F12）里，不会显示在页面上
+```
+
+`console.log` 是调试用的，`textContent` 才是改页面内容的。
 
 ## 四、操作页面（DOM）：JS 最有用的部分
 
 ### 1. 找到元素
 
 ```js
-const btn = document.getElementById("themeBtn");      // 按 id
-const cards = document.querySelectorAll(".card");     // 按类，拿到一组
+const yearEl = document.getElementById("year");   // 按 id 找
 ```
 
-### 2. 改内容、改样式
+### 2. 改内容
 
 ```js
-btn.textContent = "☀️";                       // 改文字
-document.documentElement.setAttribute("data-theme", "dark"); // 加属性
-topBtn.classList.add("show");                 // 加一个 class，CSS 里 .show 控制显示
+yearEl.textContent = "2026";   // 把元素里的文字改掉
 ```
 
 ### 3. 监听事件
 
 ```js
-btn.addEventListener("click", () => {
-  console.log("按钮被点了");
+button.addEventListener("click", () => {
+  // 点击时执行这里面的代码
 });
 ```
 
-`addEventListener(事件名, 函数)` 的意思是“当某某发生时，执行这段代码”。我用到的三种事件：
+`addEventListener(事件名, 函数)` 的意思是“当某某发生时，执行这段代码”。我页面里用到的就是 `click`（复制邮箱按钮）。
 
-| 事件 | 什么时候触发 | 我拿它做了什么 |
-| --- | --- | --- |
-| `click` | 点击 | 切换主题、返回顶部 |
-| `scroll` | 页面滚动 | 滚动超过 400px 显示返回顶部按钮 |
-| `DOMContentLoaded` | 页面结构加载完 | 确保元素都能找到再执行 |
+## 五、我在页面里写的 JS
 
-## 五、我在页面里写的三个功能
-
-### 1. 深色模式切换
-
-```js
-function applyTheme(theme) {
-  if (theme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    themeBtn.textContent = "☀️";
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-    themeBtn.textContent = "🌙";
-  }
-}
-
-// 记住用户的选择：localStorage 是浏览器本地存储，刷新后还在
-localStorage.setItem("theme", "dark");
-const saved = localStorage.getItem("theme") || "light";
-```
-
-流程：读上次选择 → 应用 → 点击时切换 → 存回去。
-### 2. 返回顶部
-
-```js
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    topBtn.classList.add("show");
-  } else {
-    topBtn.classList.remove("show");
-  }
-});
-
-topBtn.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-```
-
-### 3. 把年份写进页脚
+### 1. 阶段三：把年份写进页脚
 
 ```js
 const year = 2026;
@@ -145,14 +102,35 @@ yearEl.textContent = year;
 
 > 想让年份自动更新，可以把 `2026` 换成 `new Date().getFullYear()`（`new Date()` 是当前时间，`getFullYear()` 取年份）。
 
+### 2. 阶段四：点按钮复制邮箱
+
+```js
+const EMAIL = "newthread_geek@outlook.com";
+const copyBtn = document.getElementById("copyEmail");
+
+copyBtn.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(EMAIL);   // 写进剪贴板
+  copyBtn.textContent = "已复制 ✓";
+  setTimeout(() => {
+    copyBtn.textContent = "复制邮箱";
+  }, 1500);
+});
+```
+
+流程：找到按钮 → 点击时把邮箱写进剪贴板 → 按钮文字变“已复制 ✓” → 1.5 秒后改回来。
+
+- `navigator.clipboard.writeText()`：浏览器自带，把文字写进剪贴板（只在 https 页面可用）
+- `async` / `await`：等复制完成再继续
+- `setTimeout(函数, 1500)`：1500 毫秒后执行函数
+
 ## 六、踩过的坑
 
 | 现象 | 原因 |
 | --- | --- |
 | 报错 `Cannot read properties of null` | 要操作的元素还没加载出来，或 id 写错 |
 | 点了按钮没反应 | 事件绑定的元素选错了，或者 `.js` 文件路径不对 |
-| 改了主题，刷新又变回浅色 | 忘了把选择存进 `localStorage` |
 | 括号一多就看不懂 | 少写了一个 `}`，或者箭头函数的括号没配对 |
+| 页脚年份不显示 | `getElementById("year")` 的 id 和 HTML 里的 `id="year"` 没对上 |
 
 ## 七、学习资料
 
