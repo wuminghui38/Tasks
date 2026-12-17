@@ -73,7 +73,6 @@ body {
 下面这些页面里用到了，代码里有注释，我能照着注释说出它在干什么；更深的原理还在学：
 
 - Flex 布局（`display: flex`、`row-reverse`）
-- Grid 三栏
 - 时间线（`border-left` 竖线、`position: absolute` 圆点）
 - `box-sizing: border-box`
 - 响应式 `@media`

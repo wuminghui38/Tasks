@@ -128,10 +128,13 @@ a {
   padding: 22px 24px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+.notes-list {
+  display: flex;         /* 三张卡片横着排 */
+  gap: 18px;             /* 卡片之间的间距 */
+}
+
+.notes-list .card {
+  flex: 1;               /* 每张卡片平分宽度 → 三等分 */
 }
 
 .link {

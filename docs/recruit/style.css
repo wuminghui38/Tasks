@@ -128,9 +128,12 @@ a {
 
 /* ---------- 6. About US ---------- */
 .about-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* 三列 */
-  gap: 24px;
+  display: flex;         /* 三张卡片横着排 */
+  gap: 24px;             /* 卡片之间的间距 */
+}
+
+.about-list .about-item {
+  flex: 1;               /* 每张卡片平分宽度 → 三列 */
 }
 
 .about-item {
