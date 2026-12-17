@@ -40,7 +40,6 @@ p { color: gray; }              /* 标签选择器：所有 p */
 .card {
   padding: 22px 24px;      /* 内边距：上下 22，左右 24 */
   border: 1px solid lightgray;
-  border-radius: 12px;     /* 圆角 */
 }
 ```
 
@@ -73,7 +72,6 @@ body {
 下面这些页面里用到了，代码里有注释，我能照着注释说出它在干什么；更深的原理还在学：
 
 - Flex 布局（`display: flex`、`row-reverse`）
-- 时间线（`border-left` 竖线、`position: absolute` 圆点）
 - `box-sizing: border-box`
 - 响应式 `@media`
 

@@ -33,8 +33,6 @@ a {
 
 /* ---------- 3. 顶部导航 ---------- */
 .site-header {
-  position: sticky;      /* 吸顶 */
-  top: 0;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -92,7 +90,6 @@ a {
 .btn {
   display: inline-block;
   padding: 10px 22px;
-  border-radius: 8px;
   font-size: 15px;
   border: 1px solid transparent;
 }
@@ -124,7 +121,6 @@ a {
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
   padding: 22px 24px;
 }
 
@@ -150,24 +146,11 @@ a {
 .timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 28px;
-  border-left: 2px solid var(--line);   /* 左边那条竖线 */
+  padding: 0;
 }
 
 .timeline-item {
-  position: relative;
   margin-bottom: 26px;
-}
-
-.timeline-dot {
-  position: absolute;      /* 绝对定位：把这个圆点放到竖线上 */
-  left: -37px;
-  top: 24px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--primary);
-  border: 2px solid var(--bg);
 }
 
 .timeline-date {
@@ -179,12 +162,6 @@ a {
 .timeline-card h3 {
   margin: 0 0 10px;
   font-size: 20px;
-}
-
-/* 最后一项：圆点空心，表示“还没结束” */
-.timeline-item-end .timeline-dot {
-  background: var(--bg);
-  border-color: var(--line);
 }
 
 /* ---------- 7. 页脚 ---------- */
